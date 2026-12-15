@@ -3,17 +3,16 @@ wind_laws.py -- apply the angular momentum loss formulation of choice
 
 Models
 ---------------------------------------------------------------------------------------------------------
-'Spada':          Spada and Lanzafame 2020 
-'SimpleSat':     'Spada' model modified with saturation
-'vanSaders':      van Saders and Pinsonneault 2013
-'Reiners':        Reiners and Mohanty 2012
-'SpadaS2':        Spada and Lanzafame 2025 [S2]
-'vanSadersS2':    S2 simplification of van Saders and Pinsonneault 2013
-'MattS2':         S2 simplification of Matt 2015
-'Garraffo':       Garraffo et. al. 2018
-'GarraffoSat':    'Garraffo' model modified with saturation
-
-'test':           play model. calibrated against frictional_torque coupling
+'Spada':                Spada and Lanzafame 2020 
+'SimpleSat':            'Spada' model modified with saturation
+'vanSaders':            van Saders and Pinsonneault 2013
+'Reiners':              Reiners and Mohanty 2012
+'SpadaS2':              Spada and Lanzafame 2025 [S2]
+'vanSadersS2':          S2 simplification of van Saders and Pinsonneault 2013
+'MattS2':               S2 simplification of Matt 2015
+'Garraffo':             Garraffo et. al. 2018
+'GarraffoSat':          'Garraffo' model modified with saturation
+'SpinnyStarDefault':    SpinnyStar default model. calibrated against frictional_torque coupling
 
 Returns
 ---------------------------------------------------------------------------------------------------------
@@ -148,7 +147,7 @@ def wind_braking(wind_model, coupling_model, use_momentum_exchange, solar_rot, w
         Omega_wb = J_dot * dt / moi_env_next
         return J_dot, Omega_wb
     
-    elif wind_model == 'test':
+    elif wind_model == 'SpinnyStarDefault':
         #K = (4.5e47) if solar_rot=='avg' else 1 #4.42 for solar cali
         #f = (M / const.M_SUN)**-2.0 #-- this is the power law scaling for convective overturn time!
 

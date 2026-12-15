@@ -352,7 +352,7 @@ class SpinnyStar:
                 omega_core[i+1] = omega_core[i] + core_mass_rate_i + core_moi_change_i
  
             #Core Birth 
-            if core_exists[i+1] and (i == 0 or not core_exists[i]):
+            if core_exists[i+1] and not core_exists[i]:
                 omega_env[i+1] = omega_core[i+1] = (moi_env[i+1]*omega_env[i+1]) / (moi_env[i+1] + moi_core[i+1])
             #Core Death
             if core_exists[i] and not core_exists[i+1]:
@@ -664,11 +664,10 @@ class SpinnyStar:
     #Save to RTRK Files# 
     ####################
 
-    def save_data(self, save_path=None):
+    def save_data(self, save_path=None, dt_gyr=None):
 
         """Write this star's evolution to a .rtrk file. See utils.save_rtrk."""
 
         from .utils import save_rtrk
-        return save_rtrk(self, save_path)
-
+        return save_rtrk(self, save_path, dt_gyr=dt_gyr)
                 

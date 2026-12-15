@@ -72,9 +72,10 @@ def plot_rotation_vs_age(star, primary_y='omega', solar_marker=True, solar_rotat
 
     for zone in zones(star):
         zlabel, zcolor = zone_style[zone]
+        zone_ls = {'env': linestyle, 'shell': ':', 'core': '--'}
+        zlbl = (label if label is not None else zlabel) if zone == 'env' else '_nolegend_'
         ax1.loglog(star.age / 1e6, getattr(star, f'{primary_y}_{zone}'),
-                   color=(color or zcolor), linestyle=linestyle,
-                   label=(label if label is not None else zlabel))
+                   color=(color or zcolor), linestyle=zone_ls[zone], label=zlbl)
 
     if plot_saturation:
         sat = np.argmin(np.abs(star.rossby_saturation_threshold - star.rossby_number))
@@ -141,7 +142,10 @@ def plot_rotational_contributions(star, contribution='Momentum', zone='env', plo
         data = getattr(star, term)
         moi = getattr(star, f'moi_{zone}')
         y = data/dt if (contribution=='Omega') else (data*moi[:-1]/dt)
-        plot_signed(ax, star.age[:-1]/1e6, y, label=label, color=color)
+        if term == 'term_wind_braking':
+            plot_signed(ax, star.age[:-1]/1e6, y, label=f'{label} Wind', color=color)
+        else:
+            plot_signed(ax, star.age[:-1]/1e6, y, label=label, color=color)
 
     
     if plot_saturation:
