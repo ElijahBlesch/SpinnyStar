@@ -12,7 +12,8 @@ External Utilities
 sequence_evolution                evolve a fixed mass grid
 cluster_evolution                 evolve a synthetic cluster
 load_reference_stars              load reference clusters from gyrointerp
-save_rtrk                         save SpinnyStar outputs to rtrk files
+save_rtrk                         save SpinnyStar outputs for a set mass to rtrk files
+save_gyro                         save SpinnyStar outputs for a group of stars at a set age to gyro files 
 
 """
 import numpy as np
